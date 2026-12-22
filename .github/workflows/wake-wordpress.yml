@@ -1,0 +1,16 @@
+name: Wake WordPress schedule
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask WordPress to publish anything that is due
+        run: curl -fsS -A "quickshare-cron" "https://quickshare.tips/wp-cron.php?doing_wp_cron"
